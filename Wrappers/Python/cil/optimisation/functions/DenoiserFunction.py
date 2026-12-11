@@ -47,7 +47,7 @@ class DenoiserFunction(Function):
             self._warned_call = True
         return 0.0
 
-    def _denoise(self, x_array: np.ndarray, tau: float):
+    def _denoise(self, x_array: np.ndarray, tau: float) -> np.ndarray:
         return self.denoiser(x_array, tau)
 
     def proximal(self, x: DataContainer | SIRFDataContainer, tau, out=None):
