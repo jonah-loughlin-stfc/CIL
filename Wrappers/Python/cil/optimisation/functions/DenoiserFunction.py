@@ -21,21 +21,20 @@ from cil.optimisation.functions import Function
 from cil.framework import DataContainer
 import warnings
 import numpy as np
+
 try:
     from sirf.SIRF import DataContainer as SIRFDataContainer
 except ImportError:
     pass
 
+
 class DenoiserFunction(Function):
-    def __init__(self, denoiser, device='cuda'):
+    def __init__(self, denoiser, device="cuda"):
         if not callable(denoiser):
-            raise TypeError(
-                f"denoiser must be callable, got {type(denoiser).__name__}"
-            )
+            raise TypeError(f"denoiser must be callable, got {type(denoiser).__name__}")
 
         self.denoiser = denoiser
         super().__init__(L=None)
-
 
     def __call__(self, x):
         if not self._warned_call:
@@ -51,11 +50,13 @@ class DenoiserFunction(Function):
         return self.denoiser(x_array, tau)
 
     def proximal(self, x: DataContainer | SIRFDataContainer, tau, out=None):
-        x_array = x.as_array() # using as_array() works for CIL and SIRF data containers
+        x_array = (
+            x.as_array()
+        )  # using as_array() works for CIL and SIRF data containers
 
-        if out is None: 
+        if out is None:
             out = x.geometry.allocate(None)
 
         out.fill(self._denoise(x_array, tau))
-        
+
         return out
