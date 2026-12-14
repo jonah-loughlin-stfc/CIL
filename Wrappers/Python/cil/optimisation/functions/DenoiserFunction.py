@@ -50,10 +50,10 @@ class DenoiserFunction(Function):
             self._warned_call = True
         return 0.0
 
-    def _denoise(self, x_array: np.ndarray, tau: float) -> np.ndarray:
-        return self.denoiser(x_array, tau)
+    def _denoise(self, x_array: np.ndarray, tau: float, **kwargs) -> np.ndarray:
+        return self.denoiser(x_array, tau, **kwargs)
 
-    def proximal(self, x: DataContainer | SIRFDataContainer, tau, out=None):
+    def proximal(self, x: DataContainer | SIRFDataContainer, tau, out=None, **kwargs):
         x_array = (
             x.as_array()
         )  # using as_array() works for CIL and SIRF data containers
@@ -61,6 +61,6 @@ class DenoiserFunction(Function):
         if out is None:
             out = x.geometry.allocate(None)
 
-        out.fill(self._denoise(x_array, tau))
+        out.fill(self._denoise(x_array, tau, **kwargs))
 
         return out
