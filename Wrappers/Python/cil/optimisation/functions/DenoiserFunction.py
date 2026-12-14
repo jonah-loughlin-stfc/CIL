@@ -16,6 +16,10 @@
 # Authors:
 # CIL Developers, listed at: https://github.com/TomographicImaging/CIL/blob/master/NOTICE.txt
 # Jonah Loughlin, jonah.loughlin@stfc.ac.uk
+# 
+# References:
+# Venkatakrishnan, S.V., Bouman, C.A. and Wohlberg, B., 2013, December. Plug-and-play priors for model based reconstruction. In 2013 IEEE global conference on signal and information processing (pp. 945-948). IEEE.
+# Kamilov, U.S., Bouman, C.A., Buzzard, G.T. and Wohlberg, B., 2023. Plug-and-play methods for integrating physical and learned models in computational imaging: Theory, algorithms, and applications. IEEE Signal Processing Magazine, 40(1), pp.85-97.
 
 from cil.optimisation.functions import Function
 from cil.framework import DataContainer
