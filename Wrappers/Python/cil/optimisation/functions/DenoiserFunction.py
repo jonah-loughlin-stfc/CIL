@@ -39,7 +39,7 @@ class DenoiserFunction(Function):
     def __call__(self, x):
         if not self._warned_call:
             warnings.warn(
-                "BM3DFunction does not define objective value; returning 0.0.",
+                "DenoiserFunction does not define objective value; returning 0.0.",
                 RuntimeWarning,
                 stacklevel=2,
             )
