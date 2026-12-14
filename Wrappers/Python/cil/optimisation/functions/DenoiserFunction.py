@@ -40,7 +40,7 @@ class DenoiserFunction(Function):
         self.denoiser = denoiser
         super().__init__(L=None)
 
-    def __call__(self, x):
+    def __call__(self):
         if not self._warned_call:
             warnings.warn(
                 "DenoiserFunction does not define objective value; returning 0.0.",
