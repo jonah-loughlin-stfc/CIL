@@ -2491,3 +2491,22 @@ class TestHuberLoss(unittest.TestCase):
         numpy.testing.assert_almost_equal(f2.L,  c * (self.A.norm()**2))
         numpy.testing.assert_almost_equal(
             f1.L, c * norm_weight * (self.A.norm()**2))
+
+class TestDenoiserFunction(unittest.TestCase):
+    def setUp(self):
+        pass
+
+    def test_proximal_call(self):
+        pass
+
+    def test_direct_call(self):
+        pass
+
+    def test_2d_input(self):
+        pass
+
+    def test_3d_input(self):
+        pass
+
+    def test_fista_run(self):
+        pass
