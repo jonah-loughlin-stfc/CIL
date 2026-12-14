@@ -33,7 +33,7 @@ except ImportError:
 
 
 class DenoiserFunction(Function):
-    def __init__(self, denoiser, device="cuda"):
+    def __init__(self, denoiser):
         if not callable(denoiser):
             raise TypeError(f"denoiser must be callable, got {type(denoiser).__name__}")
 
