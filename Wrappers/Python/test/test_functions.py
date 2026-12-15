@@ -2508,5 +2508,8 @@ class TestDenoiserFunction(unittest.TestCase):
     def test_3d_input(self):
         pass
 
+    def test_kwargs_passthrough(self):
+        pass
+
     def test_fista_run(self):
         pass
