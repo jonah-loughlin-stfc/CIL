@@ -32,12 +32,13 @@ from cil.optimisation.functions import Function, KullbackLeibler, WeightedL2Norm
                                          L1Norm, MixedL21Norm, LeastSquares, \
                                          SmoothMixedL21Norm, OperatorCompositionFunction,\
                                          Rosenbrock, IndicatorBox, TotalVariation, ScaledFunction, SumFunction, SumScalarFunction, \
-                                         WeightedL2NormSquared, MixedL11Norm, ZeroFunction, L1Sparsity, FunctionOfAbs, HuberLoss
+                                         WeightedL2NormSquared, MixedL11Norm, ZeroFunction, L1Sparsity, FunctionOfAbs, HuberLoss, DenoiserFunction
 
 from cil.optimisation.functions import BlockFunction
 
 import numpy
 import scipy.special
+import scipy.ndimage
 
 from cil.framework import BlockGeometry
 from cil.optimisation.functions import TranslateFunction
@@ -2494,10 +2495,30 @@ class TestHuberLoss(unittest.TestCase):
 
 class TestDenoiserFunction(unittest.TestCase):
     def setUp(self):
-        pass
+        class DenoiserWrapper():
+            def __init__(self):
+                self.base_denoiser = scipy.ndimage.gaussian_filter
+
+            def __call__(self, x_array, tau):
+                return self.base_denoiser(input=x_array, sigma=tau)
+
+        n_pixels = 256
+        ig = ImageGeometry(voxel_num_x=n_pixels, 
+            voxel_num_y=n_pixels, 
+            voxel_size_x=1/n_pixels, 
+            voxel_size_y=1/n_pixels)
+
+        self.denoiser = DenoiserWrapper()
+        self.test_image = TomoPhantom.get_ImageData(num_model=1, geometry=ig)
 
     def test_proximal_call(self):
-        pass
+        tau = 0.5
+        direct_call = scipy.ndimage.gaussian_filter(input=self.test_image, sigma=tau)
+
+        denoiser = DenoiserFunction(self.denoiser)
+        indirect_call = denoiser.proximal(x=self.test_image, tau=tau)
+
+        numpy.testing.assert_almost_equal(direct_call, indirect_call, decimal=5)
 
     def test_direct_call(self):
         pass

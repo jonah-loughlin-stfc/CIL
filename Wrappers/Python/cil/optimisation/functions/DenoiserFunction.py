@@ -22,7 +22,7 @@
 # Kamilov, U.S., Bouman, C.A., Buzzard, G.T. and Wohlberg, B., 2023. Plug-and-play methods for integrating physical and learned models in computational imaging: Theory, algorithms, and applications. IEEE Signal Processing Magazine, 40(1), pp.85-97.
 
 from cil.optimisation.functions import Function
-from cil.framework import DataContainer
+from cil.framework import ImageData
 import warnings
 import numpy as np
 
@@ -53,7 +53,7 @@ class DenoiserFunction(Function):
     def _denoise(self, x_array: np.ndarray, tau: float, **kwargs) -> np.ndarray:
         return self.denoiser(x_array, tau, **kwargs)
 
-    def proximal(self, x: DataContainer | SIRFDataContainer, tau, out=None, **kwargs):
+    def proximal(self, x: ImageData, tau, out=None, **kwargs):
         x_array = (
             x.as_array()
         )  # using as_array() works for CIL and SIRF data containers
