@@ -41,4 +41,5 @@ from .SVRGFunction import SVRGFunction, LSVRGFunction
 from .SAGFunction import SAGFunction, SAGAFunction
 from .AbsFunction import FunctionOfAbs
 from .HuberLoss import HuberLoss
+from .DenoiserFunction import DenoiserFunction
 
