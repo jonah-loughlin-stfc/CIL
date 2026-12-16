@@ -2495,7 +2495,7 @@ class TestHuberLoss(unittest.TestCase):
 
 class TestDenoiserFunction(unittest.TestCase):
     def setUp(self):
-        class DenoiserWrapper():
+        class GaussianFilterWrapper():
             def __init__(self):
                 self.base_denoiser = scipy.ndimage.gaussian_filter
 
@@ -2508,7 +2508,7 @@ class TestDenoiserFunction(unittest.TestCase):
             voxel_size_x=1/n_pixels, 
             voxel_size_y=1/n_pixels)
 
-        self.denoiser = DenoiserWrapper()
+        self.denoiser = GaussianFilterWrapper()
         self.pnp_denoiser = DenoiserFunction(self.denoiser)
         self.test_image = TomoPhantom.get_ImageData(num_model=1, geometry=ig)
 
