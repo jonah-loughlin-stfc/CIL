@@ -38,6 +38,7 @@ class DenoiserFunction(Function):
             raise TypeError(f"denoiser must be callable, got {type(denoiser).__name__}")
 
         self.denoiser = denoiser
+        self._warned_call = False
         super().__init__(L=None)
 
     def __call__(self):
