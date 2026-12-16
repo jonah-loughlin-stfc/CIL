@@ -2521,7 +2521,8 @@ class TestDenoiserFunction(unittest.TestCase):
         numpy.testing.assert_equal(direct_call, indirect_call)
 
     def test_direct_call(self):
-        pass
+        result = self.pnp_denoiser()
+        numpy.testing.assert_equal(result, 0.0)
 
     def test_2d_input(self):
         pass
