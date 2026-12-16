@@ -2509,16 +2509,16 @@ class TestDenoiserFunction(unittest.TestCase):
             voxel_size_y=1/n_pixels)
 
         self.denoiser = DenoiserWrapper()
+        self.pnp_denoiser = DenoiserFunction(self.denoiser)
         self.test_image = TomoPhantom.get_ImageData(num_model=1, geometry=ig)
 
     def test_proximal_call(self):
         tau = 0.5
-        direct_call = scipy.ndimage.gaussian_filter(input=self.test_image, sigma=tau)
+        
+        direct_call = scipy.ndimage.gaussian_filter(input=self.test_image.as_array(), sigma=tau)
+        indirect_call = self.pnp_denoiser.proximal(x=self.test_image, tau=tau).as_array()
 
-        denoiser = DenoiserFunction(self.denoiser)
-        indirect_call = denoiser.proximal(x=self.test_image, tau=tau)
-
-        numpy.testing.assert_almost_equal(direct_call, indirect_call, decimal=5)
+        numpy.testing.assert_almost_equal(direct_call, indirect_call, decimal=40)
 
     def test_direct_call(self):
         pass
