@@ -2518,7 +2518,7 @@ class TestDenoiserFunction(unittest.TestCase):
         direct_call = scipy.ndimage.gaussian_filter(input=self.test_image.as_array(), sigma=tau)
         indirect_call = self.pnp_denoiser.proximal(x=self.test_image, tau=tau).as_array()
 
-        numpy.testing.assert_almost_equal(direct_call, indirect_call, decimal=40)
+        numpy.testing.assert_equal(direct_call, indirect_call)
 
     def test_direct_call(self):
         pass
