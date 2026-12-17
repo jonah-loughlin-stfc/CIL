@@ -2511,7 +2511,7 @@ class TestDenoiserFunction(unittest.TestCase):
         ag = data90.geometry
         ig_3d = ag.get_ImageGeometry()
         ig_2d = ImageGeometry(voxel_num_x=ig_3d.voxel_num_x,
-                                   voxel_num_y=self.voxel_num_y)
+                                   voxel_num_y=ig_3d.voxel_num_y)
 
         self.image_2d = ig_2d.allocate()
         self.image_3d = ig_3d.allocate()
