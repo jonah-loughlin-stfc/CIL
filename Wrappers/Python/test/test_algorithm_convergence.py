@@ -168,6 +168,9 @@ class TestFISTA(CCPiTestClass):
         rmse = (fista.get_output() - data).norm() / data.as_array().size
         self.assertLess(rmse, 4.2e-4)
 
+    def test_FISTA_pnp_denoising(self):
+        pass
+
     def test_APGD(self):
         ig = ImageGeometry(41, 43, 47)
         initial = ig.allocate(0)
