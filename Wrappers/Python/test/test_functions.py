@@ -2503,12 +2503,6 @@ class TestDenoiserFunction(unittest.TestCase):
             def __call__(self, x_array, tau):
                 return self.base_denoiser(input=x_array, sigma=tau)
 
-        n_pixels = 256
-        ig = ImageGeometry(voxel_num_x=n_pixels, 
-            voxel_num_y=n_pixels, 
-            voxel_size_x=1/n_pixels, 
-            voxel_size_y=1/n_pixels)
-
         self.denoiser = GaussianFilterWrapper()
         self.pnp_denoiser = DenoiserFunction(self.denoiser)
 
