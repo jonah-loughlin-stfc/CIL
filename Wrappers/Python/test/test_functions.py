@@ -2555,6 +2555,3 @@ class TestDenoiserFunction(unittest.TestCase):
         received.clear()
         pnp.proximal(x=self.image_2d, tau=0.5)
         self.assertEqual(received['kwargs'], {})
-
-    def test_fista_run(self):
-        pass
