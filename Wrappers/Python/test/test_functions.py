@@ -2538,7 +2538,23 @@ class TestDenoiserFunction(unittest.TestCase):
         self.assertEqual(result.ndim, 3)
 
     def test_kwargs_passthrough(self):
-        pass
+        received = {}
+
+        def spy_denoiser(x_array, tau, **kwargs):
+            received['tau'] = tau
+            received['kwargs'] = kwargs
+            return x_array  # identity; the output isn't what's being tested
+
+        pnp = DenoiserFunction(spy_denoiser)
+        pnp.proximal(x=self.image_2d, tau=0.5, sigma=2.0, mode='nearest')
+
+        self.assertEqual(received['tau'], 0.5)
+        self.assertEqual(received['kwargs'], {'sigma': 2.0, 'mode': 'nearest'})
+
+        # no kwargs given means none are forwarded
+        received.clear()
+        pnp.proximal(x=self.image_2d, tau=0.5)
+        self.assertEqual(received['kwargs'], {})
 
     def test_fista_run(self):
         pass
