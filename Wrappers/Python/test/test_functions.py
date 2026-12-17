@@ -2534,10 +2534,14 @@ class TestDenoiserFunction(unittest.TestCase):
         numpy.testing.assert_equal(result, 0.0)
 
     def test_2d_input(self):
-        pass
+        tau = 0.5
+        result = self.pnp_denoiser.proximal(x=self.image_2d, tau=tau).as_array()
+        self.assertEqual(result.ndim, 2)
 
     def test_3d_input(self):
-        pass
+        tau = 0.5
+        result = self.pnp_denoiser.proximal(x=self.image_3d, tau=tau).as_array()
+        self.assertEqual(result.ndim, 3)
 
     def test_kwargs_passthrough(self):
         pass
