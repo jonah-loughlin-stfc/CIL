@@ -35,6 +35,7 @@ from cil.optimisation.functions import Function, KullbackLeibler, WeightedL2Norm
                                          WeightedL2NormSquared, MixedL11Norm, ZeroFunction, L1Sparsity, FunctionOfAbs, HuberLoss, DenoiserFunction
 
 from cil.optimisation.functions import BlockFunction
+from cil.processors import Slicer
 
 import numpy
 import scipy.special
@@ -2510,14 +2511,22 @@ class TestDenoiserFunction(unittest.TestCase):
 
         self.denoiser = GaussianFilterWrapper()
         self.pnp_denoiser = DenoiserFunction(self.denoiser)
-        self.test_image = TomoPhantom.get_ImageData(num_model=1, geometry=ig)
+
+        data_sync = dataexample.SYNCHROTRON_PARALLEL_BEAM_DATA.get()
+        data90 = Slicer(roi={'angle':(0,90), 'horizontal':(20,140,1)})(data_sync)
+        ag = data90.geometry
+        ig_3d = ag.get_ImageGeometry()
+        ig_2d = ImageGeometry(voxel_num_x=ig_3d.voxel_num_x,
+                                   voxel_num_y=self.voxel_num_y)
+
+        self.image_2d = ig_2d.allocate()
+        self.image_3d = ig_3d.allocate()
+
 
     def test_proximal_call(self):
         tau = 0.5
-        
-        direct_call = scipy.ndimage.gaussian_filter(input=self.test_image.as_array(), sigma=tau)
-        indirect_call = self.pnp_denoiser.proximal(x=self.test_image, tau=tau).as_array()
-
+        direct_call = scipy.ndimage.gaussian_filter(input=self.image_2d.as_array(), sigma=tau)
+        indirect_call = self.pnp_denoiser.proximal(x=self.image_2d, tau=tau).as_array()
         numpy.testing.assert_equal(direct_call, indirect_call)
 
     def test_direct_call(self):
